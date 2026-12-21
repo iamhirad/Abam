@@ -64,6 +64,13 @@
     <tr><td class="start">تحلیل ساخت هرم</td><td>\(\sum_{h \ge 1} h/2^h = 2\)</td></tr>
     <tr><td class="start">کران پایین مرتب‌سازی</td><td>\(\log_2(N!) \ge \frac N2 \log\frac N2 = \Omega(N\log N)\)</td></tr>
     <tr><td class="start">ترای با \(n\) گره روی الفبای \(\sigma\)حرفی</td><td>\(n - 1\) اشاره‌گر غیر NIL از \(\sigma n\)؛ تعداد گره‌ها \(\le 1 + \sum_w |w|\)</td></tr>
+    <tr><td class="start">تعداد BSTهای متمایز با \(n\) کلید</td><td>عدد کاتالان \(C_n = \frac{1}{n+1}\binom{2n}{n}\)؛ \(C_3 = 5\)، \(C_4 = 14\)</td></tr>
+    <tr><td class="start">درخت قرمز-سیاه با \(n\) گره داخلی</td><td>زیردرخت \(x\) دست‌کم \(2^{b(x)} - 1\) گره؛ \(h \le 2\log_2(n + 1)\)</td></tr>
+    <tr><td class="start">پارادوکس روز تولد</td><td>با \(k\) کلید در \(n\) خانه، برخورد محتمل از \(k \approx \sqrt{n}\)</td></tr>
+    <tr><td class="start">خانوادهٔ جهانی</td><td>\(\Pr_h[h(x) = h(y)] \le 1/n\) برای \(x \ne y\)؛ \(h_a(x) = \sum_i a_i x_i \bmod p\)</td></tr>
+    <tr><td class="start">درهم‌سازی فاخته‌ای</td><td>موفق ⟺ هیچ مؤلفهٔ گراف فاخته‌ای بیش از یک دور ندارد؛ لازم: \(\alpha = n/m &lt; \tfrac12\)</td></tr>
+    <tr><td class="start">درخت بازه‌ای</td><td>ریشه \(\mathit{tree}[1]\)، فرزندان \(2v, 2v+1\)؛ حافظهٔ \(4n\)؛ حداکثر ۴ گره ملاقات‌شده در هر سطح</td></tr>
+    <tr><td class="start">گراف</td><td>\(\sum_v \deg(v) = 2m\)؛ لیست مجاورت \(\Theta(m + n)\)، ماتریس \(\Theta(n^2)\)</td></tr>
   </tbody>
 </table></div>
 
@@ -122,6 +129,24 @@
     <tr><td>مرتب‌سازی</td><td>مبنایی</td><td>\(O(d(n + k))\)</td><td>۹</td></tr>
     <tr><td rowspan="2">ترای</td><td>جست‌وجو / درج / حذف کلمهٔ \(m\)حرفی</td><td>\(O(m)\)، مستقل از تعداد کلمات</td><td>۱۰</td></tr>
     <tr><td>وجود پیشوند / شمارش با cnt</td><td>\(O(|p|)\)</td><td>۱۰</td></tr>
+    <tr><td rowspan="2">درخت دودویی جست‌وجو</td><td>جست‌وجو / درج / حذف</td><td>\(O(h)\)؛ بدترین حالت \(O(n)\)</td><td>۱۱</td></tr>
+    <tr><td>پیمایش میان‌ترتیب (خروجی مرتب)</td><td>\(\Theta(n)\)</td><td>۱۱</td></tr>
+    <tr><td rowspan="2">درخت قرمز-سیاه</td><td>جست‌وجو / درج (با بازرنگ‌آمیزی و دوران)</td><td>\(O(\log n)\) بدترین حالت</td><td>۱۱</td></tr>
+    <tr><td>دوران</td><td>\(O(1)\)</td><td>۱۱</td></tr>
+    <tr><td rowspan="3">درهم‌سازی</td><td>زنجیره‌سازی با تابع جهانی</td><td>امید \(O(1 + m/n)\)</td><td>۱۲</td></tr>
+    <tr><td>کاوش خطی (با سنگ قبر)</td><td>امید \(O(1)\) برای ضریب بار ثابت</td><td>۱۲</td></tr>
+    <tr><td>رابین هود (حذف با جابه‌جایی رو به عقب)</td><td>امید \(O(1)\)، واریانس کم</td><td>۱۲</td></tr>
+    <tr><td rowspan="2">درهم‌سازی فاخته‌ای</td><td>جست‌وجو / حذف</td><td>\(O(1)\) بدترین حالت</td><td>۱۳</td></tr>
+    <tr><td>درج</td><td>امید سرشکن \(O(1)\)</td><td>۱۳</td></tr>
+    <tr><td rowspan="3">درخت بازه‌ای</td><td>ساختن</td><td>\(O(n)\)</td><td>۱۴</td></tr>
+    <tr><td>پرس‌وجوی بازه‌ای / به‌روزرسانی نقطه‌ای</td><td>\(O(\log n)\)</td><td>۱۴</td></tr>
+    <tr><td>به‌روزرسانی بازه‌ای (انتشار تنبل)</td><td>\(O(\log n)\)</td><td>۱۴</td></tr>
+    <tr><td rowspan="2">پیمایش گراف</td><td>BFS (فاصله در گراف بی‌وزن)</td><td>\(O(m + n)\)</td><td>۱۵</td></tr>
+    <tr><td>DFS</td><td>\(O(m + n)\)</td><td>۱۵</td></tr>
+    <tr><td>مؤلفه‌های همبند / آزمون دوبخشی / همبندی قوی</td><td>BFS یا DFS</td><td>\(O(m + n)\)</td><td>۱۵</td></tr>
+    <tr><td>ترتیب توپولوژیک</td><td>کان (حذف رأس‌های بی‌ورودی)</td><td>\(O(m + n)\)</td><td>۱۵</td></tr>
+    <tr><td rowspan="2">کوتاه‌ترین مسیر تک‌مبدأ</td><td>دایکسترا (وزن نامنفی) با هرم دودویی</td><td>\(O(m\log n)\)؛ با آرایه \(O(n^2)\)</td><td>۱۵</td></tr>
+    <tr><td>بلمن-فورد (وزن منفی، تشخیص دور منفی)</td><td>\(\Theta(mn)\)</td><td>۱۵</td></tr>
   </tbody>
 </table></div>
 
@@ -176,6 +201,29 @@
     <tr><td class="start">پرچم پایان کلمه</td><td class="start" dir="ltr">end-of-word flag</td></tr>
     <tr><td class="start">ترای فشرده</td><td class="start" dir="ltr">compressed trie / radix tree</td></tr>
     <tr><td class="start">غلط‌یاب / پیشنهاد خودکار</td><td class="start" dir="ltr">spell checker / autocomplete</td></tr>
+    <tr><td class="start">درخت دودویی جست‌وجو</td><td class="start" dir="ltr">binary search tree (BST)</td></tr>
+    <tr><td class="start">جانشین / پیشین</td><td class="start" dir="ltr">successor / predecessor</td></tr>
+    <tr><td class="start">دوران چپ / راست</td><td class="start" dir="ltr">left / right rotation</td></tr>
+    <tr><td class="start">درخت قرمز-سیاه / ارتفاع سیاه</td><td class="start" dir="ltr">red-black tree / black height</td></tr>
+    <tr><td class="start">فرهنگ لغت (داده‌ساختار)</td><td class="start" dir="ltr">dictionary</td></tr>
+    <tr><td class="start">تابع درهم‌ساز / جدول درهم‌سازی / برخورد</td><td class="start" dir="ltr">hash function / hash table / collision</td></tr>
+    <tr><td class="start">زنجیره‌سازی / آدرس‌دهی باز</td><td class="start" dir="ltr">chaining / open addressing</td></tr>
+    <tr><td class="start">خانوادهٔ جهانی</td><td class="start" dir="ltr">universal family</td></tr>
+    <tr><td class="start">کاوش خطی / سنگ قبر</td><td class="start" dir="ltr">linear probing / tombstone</td></tr>
+    <tr><td class="start">ضریب بار</td><td class="start" dir="ltr">load factor</td></tr>
+    <tr><td class="start">درهم‌سازی فاخته‌ای / بازدرهم‌سازی</td><td class="start" dir="ltr">cuckoo hashing / rehash</td></tr>
+    <tr><td class="start">گذار فاز</td><td class="start" dir="ltr">phase transition</td></tr>
+    <tr><td class="start">تطابق / مسیر افزایشی</td><td class="start" dir="ltr">matching / augmenting path</td></tr>
+    <tr><td class="start">درخت بازه‌ای</td><td class="start" dir="ltr">segment tree</td></tr>
+    <tr><td class="start">تکواره / عنصر همانی</td><td class="start" dir="ltr">monoid / identity element</td></tr>
+    <tr><td class="start">انتشار تنبل</td><td class="start" dir="ltr">lazy propagation</td></tr>
+    <tr><td class="start">گراف جهت‌دار / بی‌جهت</td><td class="start" dir="ltr">directed / undirected graph</td></tr>
+    <tr><td class="start">ماتریس / لیست مجاورت</td><td class="start" dir="ltr">adjacency matrix / list</td></tr>
+    <tr><td class="start">جست‌وجوی اول-سطح / اول-عمق</td><td class="start" dir="ltr">breadth-first / depth-first search</td></tr>
+    <tr><td class="start">مؤلفهٔ همبند / قویاً همبند</td><td class="start" dir="ltr">connected / strongly connected component</td></tr>
+    <tr><td class="start">گراف دوبخشی</td><td class="start" dir="ltr">bipartite graph</td></tr>
+    <tr><td class="start">گراف جهت‌دار بی‌دور / ترتیب توپولوژیک</td><td class="start" dir="ltr">DAG / topological order</td></tr>
+    <tr><td class="start">کوتاه‌ترین مسیر / دور منفی</td><td class="start" dir="ltr">shortest path / negative cycle</td></tr>
   </tbody>
 </table></div>
 
@@ -189,13 +237,16 @@
   <li>اسلایدهای تحلیل سرشکنی و شکل‌های ترای: درس داده‌ساختارها و مبانی الگوریتم‌ها، دانشکدهٔ مهندسی کامپیوتر، محمد قدسی.</li>
   <li>{{CLRS}}، فصل ۶ (هرم و مرتب‌سازی هرمی)، فصل ۸ (کران پایین و مرتب‌سازی در زمان خطی)، فصل ۱۰ (پشته، صف و لیست پیوندی) و بخش ۱۰٫۴ (نمایش درخت‌های ریشه‌دار).</li>
   <li>{{Robert Sedgewick, Kevin Wayne. <i>Algorithms</i>, 4th ed. Addison-Wesley}}؛ بخش ۵٫۲ (ترای‌ها).</li>
+  <li>{{CLRS}}، فصل ۱۲ (درخت دودویی جست‌وجو)، فصل ۱۳ (درخت قرمز-سیاه) و فصل ۱۱ (جدول درهم‌سازی).</li>
+  <li>{{Kleinberg–Tardos}}، بخش‌های ۳٫۱–۳٫۲ و ۳٫۴–۳٫۶ (گراف، BFS/DFS، دوبخشی، DAG)، ۴٫۴ (دایکسترا)، ۶٫۸ و ۶٫۱۰ (بلمن-فورد و دور منفی).</li>
+  <li>اسلایدهای درهم‌سازی و درهم‌سازی فاخته‌ای بخشی بر پایهٔ اسلایدهای {{Kevin Wayne}} و بخشی بر پایهٔ اسلایدهای دانشگاه استنفورد تهیه شده‌اند.</li>
   <li>نمونهٔ الگوریتم ساخت هرم فلوید بر پایهٔ اسلایدهای درس {{CSE 373}} ({{Kasey Champion}}) در اسلایدهای هرم آمده است.</li>
 </ol>
 <div class="box note">
   <div class="bh">دربارهٔ این جزوه</div>
   <p>
     ترتیب و محتوای اصلی این جزوه از اسلایدهای درس گرفته شده و توضیحات، اثبات‌های کامل، مثال‌های حل‌شده، شکل‌ها و خودآزمایی‌ها به آن افزوده شده است. هر جا اسلاید خطای کوچکی داشت
-    (مثل اندیس‌های شبه‌کد ادغام، زیرآرایهٔ بیشینه و مرتب‌سازی شمارشی) در متن تذکر داده شده است. مطالب کادرهای «تکمیلی» فراتر از اسلایدهاست.
+    (مثل اندیس‌های شبه‌کد ادغام، زیرآرایهٔ بیشینه، مرتب‌سازی شمارشی، فرمول درهم‌سازی بلوکی، مثال انتشار تنبل و ماتریس مجاورت) در متن تذکر داده شده است. مطالب کادرهای «تکمیلی» فراتر از اسلایدهاست.
   </p>
 </div>
 </section>

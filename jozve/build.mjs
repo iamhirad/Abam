@@ -13,7 +13,8 @@ import { FIGS2 } from './figures2.mjs';
 import { FIGS3 } from './figures3.mjs';
 import { FIGS4 } from './figures4.mjs';
 import { FIGS5 } from './figures5.mjs';
-const FIGS = { ...FIGS1, ...FIGS2, ...FIGS3, ...FIGS4, ...FIGS5 };
+import { FIGS6 } from './figures6.mjs';
+const FIGS = { ...FIGS1, ...FIGS2, ...FIGS3, ...FIGS4, ...FIGS5, ...FIGS6 };
 
 const require = createRequire(import.meta.url);
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -35,12 +36,17 @@ const DOCS = {
       '08-heaps.html',
       '09-sorting.html',
       '10-trie.html',
+      '11-bst-rbt.html',
+      '12-hashing.html',
+      '13-cuckoo.html',
+      '14-segment-tree.html',
+      '15-graphs.html',
       '99-appendix.html',
     ],
     out: 'jozve-dsa',
     artifact: 'artifact.html',
     title: 'جزوهٔ ساختمان داده‌ها و الگوریتم‌ها',
-    desc: 'جزوهٔ کامل فارسی درس ساختمان داده‌ها و الگوریتم‌ها: تحلیل الگوریتم، تقسیم و حل، الگوریتم‌های تصادفی، تحلیل سرشکنی، لیست، درخت، هرم، مرتب‌سازی و ترای',
+    desc: 'جزوهٔ کامل فارسی درس ساختمان داده‌ها و الگوریتم‌ها: تحلیل الگوریتم، تقسیم و حل، الگوریتم‌های تصادفی، تحلیل سرشکنی، لیست، درخت، هرم، مرتب‌سازی، ترای، درخت دودویی جست‌وجو و قرمز-سیاه، درهم‌سازی، درهم‌سازی فاخته‌ای، درخت بازه‌ای و گراف',
     wrap: 'jozve',
   },
   t1: {
